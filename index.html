@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="8 viral video effects from my own reels and the Claude prompts to make them: setup, full prompts, tools and steps.">
+<meta property="og:title" content="Viral video effects and the prompts to make them">
+<meta property="og:description" content="8 effects, the full Claude prompts, the tools and the steps. Free guide by @vibha.in.progress.">
+<meta property="og:type" content="article">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:border-box}body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}</style>
+<title>Viral Effects Prompt Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Lilita+One&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* layout: one phone-width reading column, cards stacked; her carousel palette */
+:root{--bg:#F6F4F1;--card:#FFFFFF;--ink:#2D2320;--muted:#6B5F5A;--blue:#3672EC;--berry:#A8174A;--honey:#FFD45C;--line:#E3DDD7;--code:#F1ECE6;
+ --display:'Lilita One',Poppins,system-ui,sans-serif;--body:Poppins,system-ui,-apple-system,sans-serif;--mono:'Space Mono',ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1B1816;--card:#262220;--ink:#F3EEE9;--muted:#B5AAA3;--blue:#7EA6F5;--berry:#F08AAE;--honey:#E8BE48;--line:#3A3431;--code:#312C29;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1B1816;--card:#262220;--ink:#F3EEE9;--muted:#B5AAA3;--blue:#7EA6F5;--berry:#F08AAE;--honey:#E8BE48;--line:#3A3431;--code:#312C29;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body)}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+h1{font-family:var(--display);font-weight:400;font-size:32px;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:400;font-size:24px;margin:12px 0 0;text-wrap:balance}
+h3{font-family:var(--display);font-weight:400;font-size:21px;margin:0}
+.sub{color:var(--muted);font-size:15px;line-height:1.5;margin:6px 0 0}
+.note{font-size:14px;line-height:1.55;color:var(--muted);margin:0}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.blk .lbl{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+.blk pre{margin:0;white-space:pre-wrap;word-break:break-word;font:500 14.5px/1.55 var(--body);color:var(--ink)}
+.cp{font:700 13px var(--body);padding:6px 12px;border-radius:999px;border:0;background:var(--honey);color:#2D2320;cursor:pointer;flex:none}
+.cp:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+code{font:700 13px var(--mono);background:var(--code);border-radius:6px;padding:1px 6px;word-break:break-word}
+a{color:var(--blue);font-weight:600}
+ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.eyebrow{font:700 12px var(--mono);letter-spacing:.08em;color:var(--berry)}
+.use{font-size:14.5px;color:var(--muted);margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tools span{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+</style>
+</head><body>
+<div class="wrap">
+ <div><div class="eyebrow">FREE GUIDE · @vibha.in.progress</div>
+ <h1>Viral video effects and the prompts to make them</h1>
+ <p class="sub">These 8 effects are from my own reels. Every one started as a prompt in Claude. Here's the setup, the full prompts and the steps. Anything in [brackets] is yours to fill in.</p></div>
+
+ <h2>One-time setup</h2>
+ <section class="card">
+  <ol>
+   <li>Get <a target="_blank" rel="noopener" href="https://claude.com/product/claude-code">Claude Code</a> on your laptop.</li>
+   <li>Open it in an empty folder and run <code>npx create-video@latest --skills</code>. This makes a <a target="_blank" rel="noopener" href="https://www.remotion.dev/docs/">Remotion</a> video project and adds Remotion's own Claude skills (<a target="_blank" rel="noopener" href="https://github.com/remotion-dev/skills">github.com/remotion-dev/skills</a>).</li>
+   <li>Drop your clip into the project's <code>public</code> folder and tell Claude its name.</li>
+   <li>Cut-outs (you in front of the words, or small in a corner): on a Mac, ask Claude to use <a target="_blank" rel="noopener" href="https://developer.apple.com/documentation/vision/vngeneratepersonsegmentationrequest">Apple Vision person segmentation</a>. It's built into macOS, nothing to buy. On Windows, ask it to use <a target="_blank" rel="noopener" href="https://github.com/PeterL1n/RobustVideoMatting">Robust Video Matting</a>.</li>
+  </ol>
+  <p class="note">Remotion is free for individuals and small teams. Bigger companies need a licence: <a target="_blank" rel="noopener" href="https://www.remotion.dev/license">remotion.dev/license</a>.</p>
+ </section>
+
+ <h2>My 3 rules</h2>
+ <section class="card"><ol>
+  <li><b>Real things only.</b> Your real numbers, your real screenshots, the real article. Viewers can smell a made-up dashboard.</li>
+  <li><b>Nothing on your face.</b> Effects sit above your head, behind you or beside you.</li>
+  <li><b>One test frame first.</b> Ask Claude for a still of the key moment before it renders the whole video.</li>
+ </ol></section>
+
+ <h2>The 8 effects</h2>
+ <section class="card" id="effect-1">
+ <div class="eyebrow">EFFECT 1 OF 8</div><h3>Golden slam</h3>
+ <p class="use">Use it on: the one line you want people to quote.</p>
+ <div class="blk"><div class="lbl">THE PROMPT<button class="cp">Copy</button></div><pre>Build a 2-second golden emphasis effect in Remotion on my clip, on the line "[your big line]". When I say it, dim the room by about 40%, spin golden light rays behind me and fire one soft white flash. My line slams in as two lines of bold condensed type, glowing gold, layered behind my head so I stay in front. A few sparks fly out on the slam. Push the camera in 15% slowly, then ease back out. Gold only, nothing on my face. Show me one test frame at the slam before you render.</pre></div>
+ <div class="tools"><span>Claude Code: builds it</span><span>Remotion: renders it</span><span>Apple Vision: puts the words behind you</span></div>
+ <ol><li>Open Claude Code and run <code>npx create-video@latest --skills</code></li><li>Drop in your clip, paste the prompt, add your big line</li><li>Check the test frame, then render</li></ol>
+</section><section class="card" id="effect-2">
+ <div class="eyebrow">EFFECT 2 OF 8</div><h3>Glass widgets</h3>
+ <p class="use">Use it on: a hook that shows everything you do in one frame.</p>
+ <div class="blk"><div class="lbl">THE PROMPT<button class="cp">Copy</button></div><pre>Build a glass widgets overlay in Remotion on my clip for the line "[your line]". Around my head, never on my face, float 7 frosted glass cards like iPhone widgets: the room blurred behind them, a thin white edge, rounded corners and a soft shadow. Fill them with my real stuff: a big number card ([number] + [label]), a bar chart of my real top reels ([views]), a render progress bar, my profile card with my photo and handle, a now-playing card for the sound, a ring gauge ([value]) and a small to-do card. They pop in one after another in under a second with a soft scale-up, then hold. Add a glass pill at the bottom that says "Edited by Claude". One clean sans font, one accent colour.</pre></div>
+ <div class="tools"><span>Claude Code: builds it</span><span>Remotion: renders it</span><span>Instagram: your real numbers</span></div>
+ <ol><li>Open Claude Code and run <code>npx create-video@latest --skills</code></li><li>Collect your real numbers, profile photo and handle</li><li>Paste the prompt, check one frame, render</li></ol>
+</section><section class="card" id="effect-3">
+ <div class="eyebrow">EFFECT 3 OF 8</div><h3>Notification flood</h3>
+ <p class="use">Use it on: a hook about going viral, blowing up or chaos.</p>
+ <div class="blk"><div class="lbl">THE PROMPT<button class="cp">Copy</button></div><pre>Make a 1.5-second hook in Remotion for my clip where I say "[your hook line]". Instagram-style notification banners (real app icon, white cards, rounded corners) drop in from the top one after another, fast, until they fill the space above my head. Use only these real lines from my account: [paste 5 real notifications]. On the last one the screen glitches for 4 frames (colour split and sliced lines), freezes on an error card that says "[text]", then dissolves into pixels. Keep everything above my chin.</pre></div>
+ <div class="tools"><span>Claude Code: builds it</span><span>Remotion: renders it</span><span>Instagram: your real notifications</span></div>
+ <ol><li>Open Claude Code and run <code>npx create-video@latest --skills</code></li><li>Screenshot your real notifications, paste the text in</li><li>Check the glitch frame, then render</li></ol>
+</section><section class="card" id="effect-4">
+ <div class="eyebrow">EFFECT 4 OF 8</div><h3>Window seat cut-out</h3>
+ <p class="use">Use it on: travel, a place, or "imagine this".</p>
+ <div class="blk"><div class="lbl">THE PROMPT<button class="cp">Copy</button></div><pre>Build a full-screen scene for the moment I say "[your line]": a plane window at golden hour, the wing outside, clouds drifting slowly, a small time chip at the top and "[city]" written big in the sky. Cut me out of my clip with Apple Vision person segmentation and place me small in the bottom-left corner, face about 250px tall, no circle and no frame. Hard cut into the scene, keep the clouds moving, hard cut back to my normal shot after the line.</pre></div>
+ <div class="tools"><span>Claude Code: builds it</span><span>Remotion: renders it</span><span>Apple Vision: cuts you out</span></div>
+ <ol><li>Open Claude Code and run <code>npx create-video@latest --skills</code></li><li>Ask Claude to cut you out with Apple Vision</li><li>Paste the prompt, add your city, render</li></ol>
+</section><section class="card" id="effect-5">
+ <div class="eyebrow">EFFECT 5 OF 8</div><h3>Million views counter</h3>
+ <p class="use">Use it on: any real result with a number.</p>
+ <div class="blk"><div class="lbl">THE PROMPT<button class="cp">Copy</button></div><pre>On "[your line with the number]", slide my real reel screenshot in as a phone on the side I point to, easing in slightly. Add a glass pill with the Instagram icon and a view counter that races up from [start] and lands on [your real number] exactly on the word "[word]", then turns green with a plus sign. Use only my real number from the insights screenshot I attach. Keep my face clear and the phone on one side.</pre></div>
+ <div class="tools"><span>Claude Code: builds it</span><span>Remotion: renders it</span><span>Instagram: your real insights</span></div>
+ <ol><li>Open Claude Code and run <code>npx create-video@latest --skills</code></li><li>Screenshot the reel and its real views</li><li>Paste the prompt, check the landing frame, render</li></ol>
+</section><section class="card" id="effect-6">
+ <div class="eyebrow">EFFECT 6 OF 8</div><h3>Headline wall</h3>
+ <p class="use">Use it on: "it just launched" or "everyone's talking about it".</p>
+ <div class="blk"><div class="lbl">THE PROMPT<button class="cp">Copy</button></div><pre>For the line "[your line]", build a collage of real proof that lands in under a second: the official announcement as the big card (screenshot from [link], no browser bars), then 4 or 5 real posts about it layered on top, slightly overlapping, each with a soft shadow, plus a small like-count tag. Move me into a card at the bottom so nothing covers my face. Only use the screenshots I give you, never invent a headline.</pre></div>
+ <div class="tools"><span>Claude Code: builds it</span><span>Remotion: renders it</span><span>Real sources: the links you mention</span></div>
+ <ol><li>Open Claude Code and run <code>npx create-video@latest --skills</code></li><li>Save 5 real screenshots and the source link</li><li>Paste the prompt, check, render</li></ol>
+</section><section class="card" id="effect-7">
+ <div class="eyebrow">EFFECT 7 OF 8</div><h3>Growth graph</h3>
+ <p class="use">Use it on: "from X to Y in Z months".</p>
+ <div class="blk"><div class="lbl">THE PROMPT<button class="cp">Copy</button></div><pre>Make a growth graph for "[your line with the numbers]": a glass panel on a blue sky, one bar per milestone rising in order ([month: number] x5), a yellow line through the tops and a big counter at the top racing from [start] to [end]. Pin my real profile screenshot next to the last bar. Cut me out with Apple Vision, small at the bottom, flipped so the start number sits by one hand and the end number by the other.</pre></div>
+ <div class="tools"><span>Claude Code: builds it</span><span>Remotion: renders it</span><span>Apple Vision: cuts you out</span></div>
+ <ol><li>Open Claude Code and run <code>npx create-video@latest --skills</code></li><li>Write down your real milestones + profile screenshot</li><li>Paste the prompt, check, render</li></ol>
+</section><section class="card" id="effect-8">
+ <div class="eyebrow">EFFECT 8 OF 8</div><h3>Cancelled calendar</h3>
+ <p class="use">Use it on: time saved, quitting, or freedom.</p>
+ <div class="blk"><div class="lbl">THE PROMPT<button class="cp">Copy</button></div><pre>For "[your line]", first put one giant pink word "[word]" behind my head. Then show a realistic week calendar above my head, Monday to Friday, 9 to 6, packed with coloured meetings. On the word "[word]", strike the week through with a red line, stamp a red CANCELLED tag, then a green "JOB OPTIONAL ✓" tag. The calendar sits above my head, never on my face. Hard cut out when the line ends.</pre></div>
+ <div class="tools"><span>Claude Code: builds it</span><span>Remotion: renders it</span><span>Apple Vision: word behind you</span></div>
+ <ol><li>Open Claude Code and run <code>npx create-video@latest --skills</code></li><li>Paste the prompt with your line and your word</li><li>Check the CANCELLED frame, then render</li></ol>
+</section>
+
+ <section class="card">
+  <h3>Rather not prompt at all?</h3>
+  <p class="use">I'm building Hop, an app that edits your talking-head videos for you. It drafts the edit, you approve every frame.</p>
+  <p class="use">Early access: <a target="_blank" rel="noopener" href="https://tally.so/r/q5D6YO">tally.so/r/q5D6YO</a> 🐇</p>
+ </section>
+ <p class="note">Love, Vibha</p>
+</div>
+<script>
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('.blk').querySelector('pre');
+ const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)};
+ const sel=()=>{const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'};
+ try{navigator.clipboard.writeText(t.innerText).then(done,sel)}catch(e){sel()}}));
+</script>
+</body></html>
